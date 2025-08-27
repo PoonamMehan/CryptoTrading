@@ -50,7 +50,25 @@ const queryOneMin = `SELECT
                     ORDER BY timestamp DESC
                     `
 
+// CREATE MATERIALIZED VIEW trades_5m
+// WITH (timescaledb.continuous) AS 
+// SELECT 
+//   time_bucket('5 minutes', time) AS timestamp,
+//   asset AS asset,
+//   first(price, time) AS open,
+//   max(price) AS high,
+//   last(price, time) AS close,
+//   min(price) AS low,
+//   count(*) AS vol
+// FROM all_trades
+// GROUP BY timestamp, asset
+// ORDER BY timestamp DESC;
 
+
+// SELECT add_continuous_aggregate_policy('trades_5m',
+//     start_offset => INTERVAL '1 day',
+//     end_offset => INTERVAL '1 hour',
+//     schedule_interval => INTERVAL '5 minutes');
 
 // const oneMinTableData = await client.query(queryOneMin);
 // console.log(oneMinTableData.rows);
